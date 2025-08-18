@@ -114,7 +114,6 @@ def main():
     print("Confusion Matrix:\n", conf_mat)
     print("\nClassification Report:\n", report)
 
-
     joblib.dump(random_search, "best_model.pkl")
 
         
