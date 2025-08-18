@@ -6,18 +6,12 @@ sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import pandas as pd
 from sklearn.model_selection import train_test_split
 from sklearn.pipeline import Pipeline
-import matplotlib.pyplot as plt
 from sklearn.compose import ColumnTransformer
-from sklearn.ensemble import RandomForestRegressor
-import seaborn as sns
 from sklearn.preprocessing import PowerTransformer, RobustScaler
 from sklearn.impute import SimpleImputer
 from category_encoders import CatBoostEncoder
 from xgboost import XGBClassifier
-import numpy as np
 from sklearn.model_selection import RandomizedSearchCV
-import scipy.stats as stats
-from scipy.stats import randint, uniform
 from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score, roc_auc_score, confusion_matrix, classification_report
 import joblib
 
@@ -45,7 +39,6 @@ def main():
         ("scaler", RobustScaler())
     ])
 
-    categorical_features = X.select_dtypes(include='object').columns
     few_null_cols = ['dev_man', 'device_os_name', 'region']
     many_null_cols = ['simcard_type']
 
