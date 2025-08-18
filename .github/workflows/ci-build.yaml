@@ -65,5 +65,4 @@ jobs:
       # Optional: clean up dangling images to save disk space on the runner
       - name: Prune dangling images (optional)
         run: |
-          docker image prune -f || true
-    
+          docker image prune -f || true    
